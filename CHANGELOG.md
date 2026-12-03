@@ -1,5 +1,9 @@
 All notable changes to this website. Format: newest first. The backend, plugin and sample changelogs are pulled in by `npm run sync`.
 
+## 0.1.1 - 2026-12-03
+
+- Donate links (Buy Me a Coffee, PayPal, Patreon) as icon buttons in the header and the footer. Edit them in `content/site.json` (`donate`).
+
 ## 0.1.0 - 2026-12-03
 
 - First version of the site: home, features, downloads, tutorials, changelog and contribute pages.

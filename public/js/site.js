@@ -22,19 +22,22 @@
     });
   }
 
-  var menu = document.querySelector('.menu');
-  document.querySelectorAll('.accent-option').forEach(function (btn) {
+  var menus = document.querySelectorAll('.menu');
+  function closeMenus(except) {
+    menus.forEach(function (m) { if (m !== except) m.open = false; });
+  }
+  document.querySelectorAll('button.accent-option').forEach(function (btn) {
     btn.addEventListener('click', function () {
       root.dataset.accent = btn.dataset.accent;
       save('oss-accent', btn.dataset.accent);
-      if (menu) menu.open = false;
+      closeMenus();
     });
   });
   document.addEventListener('click', function (e) {
-    if (menu && menu.open && !menu.contains(e.target)) menu.open = false;
+    closeMenus(e.target.closest && e.target.closest('.menu'));
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu) menu.open = false;
+    if (e.key === 'Escape') closeMenus();
   });
 
   // Lightbox for screenshots

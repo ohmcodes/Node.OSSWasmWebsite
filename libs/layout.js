@@ -9,6 +9,16 @@ export const ACCENTS = [
   { id: 'rose', label: 'Rose' },
 ];
 
+// Simple monochrome glyphs for the donate links (keyed by `icon` in content/site.json).
+const DONATE_ICONS = {
+  coffee: '<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zM17 9h1.500a2.5 2.5 0 0 1 0 5H17M8 3v2.500M12 3v2.500M5 21h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  paypal: '<path d="M7 21 9.5 5H15a4 4 0 0 1 0 8h-4.500M5 21l.8-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  patreon: '<circle cx="15" cy="9.5" r="5.5" fill="currentColor"/><rect x="3" y="3" width="3.5" height="18" rx="1" fill="currentColor"/>',
+  heart: '<path d="M12 21s-7.5-4.6-9.6-9.200C.9 8.4 2.7 5 6 5c2 0 3.2 1 4 2.200h4C14.8 6 16 5 18 5c3.3 0 5.1 3.4 3.6 6.800C19.5 16.4 12 21 12 21z" fill="currentColor"/>',
+};
+const donateIcon = (name) =>
+  `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${DONATE_ICONS[name] || DONATE_ICONS.heart}</svg>`;
+
 export const NAV = [
   { id: 'features', label: 'Features', href: '/features/' },
   { id: 'downloads', label: 'Downloads', href: '/downloads/' },
@@ -19,6 +29,7 @@ export const NAV = [
 
 export function layout({ ctx, page, title, description, body }) {
   const { base, site, siteUrl } = ctx;
+  const donate = site.donate || [];
   const fullTitle = page === 'home' ? `${site.name} - ${site.tagline}` : `${title} - ${site.name}`;
   const desc = description || site.description;
   const nav = NAV.map(
@@ -53,6 +64,7 @@ ${siteUrl ? `<link rel="canonical" href="${esc(siteUrl + base + (ctx.path || '/'
     <a class="brand" href="${base}/"><span class="brand-mark" aria-hidden="true"></span>${esc(site.name)}</a>
     <nav class="nav" aria-label="Main">${nav}</nav>
     <div class="tools">
+      ${donate.map((d) => `<a class="icon-btn donate-btn" href="${esc(d.href)}" target="_blank" rel="noopener noreferrer" aria-label="Donate: ${esc(d.label)}" title="${esc(d.label)}">${donateIcon(d.icon)}</a>`).join('')}
       <details class="menu">
         <summary aria-label="Accent colour"><span class="swatch swatch-current"></span><span class="menu-label">Accent</span></summary>
         <div class="menu-panel">${accents}</div>
@@ -74,6 +86,7 @@ ${body}
       ${NAV.map((n) => `<a href="${base}${n.href}">${esc(n.label)}</a>`).join('')}
       <a href="${esc(site.githubOrg)}" rel="noopener">GitHub</a>
     </div>
+    <div class="foot-links donate-links"><span class="muted">Support the project:</span>${donate.map((d) => `<a class="icon-btn donate-btn" href="${esc(d.href)}" target="_blank" rel="noopener noreferrer" aria-label="Donate: ${esc(d.label)}" title="${esc(d.label)}">${donateIcon(d.icon)}</a>`).join('')}</div>
   </div>
 </footer>
 <script src="${base}/js/site.js" defer></script>

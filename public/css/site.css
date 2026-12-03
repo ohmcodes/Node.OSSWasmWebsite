@@ -124,6 +124,10 @@ code, pre { font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas
   background: none; border: 0; color: var(--text); font: inherit; padding: .5rem .6rem; border-radius: 8px; cursor: pointer;
 }
 .accent-option:hover { background: var(--surface-2); }
+a.accent-option { text-decoration: none; }
+.donate-btn { color: var(--accent); padding: 0; width: 36px; }
+.donate-btn:hover { background: var(--surface-2); }
+.donate-links { width: 100%; align-items: center; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 .swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--glow); }
 .swatch-cyan   { background: var(--c, #22d3ee); } .swatch-violet { background: #a78bfa; }
 .swatch-green  { background: #34d399; }           .swatch-amber  { background: #fbbf24; }
@@ -254,5 +258,5 @@ code, pre { font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas
 .foot-links a { color: var(--muted); text-decoration: none; }
 .foot-links a:hover { color: var(--text); }
 
-@media (max-width: 720px) { .nav { order: 3; width: 100%; flex: none; } .menu-label { display: none; } }
+@media (max-width: 720px) { .nav { order: 3; width: 100%; flex: none; } .menu-label { display: none; } .tools { gap: .35rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

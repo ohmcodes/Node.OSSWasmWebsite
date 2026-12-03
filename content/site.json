@@ -7,9 +7,38 @@
   "githubOrg": "https://github.com/ohmcodes",
   "footerNote": "Free and open source under the MIT license. Built for UE web games on itch.io and beyond.",
   "stats": [
-    { "value": "1", "label": "container to host" },
-    { "value": "PC + Web", "label": "cross-play" },
-    { "value": "MIT", "label": "open source" },
-    { "value": "0", "label": "third-party services" }
+    {
+      "value": "1",
+      "label": "container to host"
+    },
+    {
+      "value": "PC + Web",
+      "label": "cross-play"
+    },
+    {
+      "value": "MIT",
+      "label": "open source"
+    },
+    {
+      "value": "0",
+      "label": "third-party services"
+    }
+  ],
+  "donate": [
+    {
+      "label": "Buy Me a Coffee",
+      "href": "https://buymeacoffee.com/ohmcodes",
+      "icon": "coffee"
+    },
+    {
+      "label": "PayPal",
+      "href": "https://www.paypal.com/donate/?business=8389QZ23QRDPE&no_recurring=0&item_name=Game+Server%2FTools+Community+Donations&currency_code=CAD",
+      "icon": "paypal"
+    },
+    {
+      "label": "Patreon",
+      "href": "https://www.patreon.com/ohmcodes",
+      "icon": "patreon"
+    }
   ]
 }
