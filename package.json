@@ -1,0 +1,22 @@
+{
+  "name": "osswasm-website",
+  "version": "0.1.0",
+  "description": "Landing page, downloads, tutorials and changelog for OSS WASM (self-hostable online services for Unreal Engine web games).",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node functions/sync-from-projects.js",
+    "build": "node functions/build.js",
+    "links": "node functions/check-links.js",
+    "start": "node src/server.js",
+    "dev": "node functions/build.js && node src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "marked": "^16.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  website:
+    build:
+      context: .
+      args:
+        SITE_BASE: ${SITE_BASE:-}
+        SITE_URL: ${SITE_URL:-http://localhost:8080}
+    image: osswasm-website:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
